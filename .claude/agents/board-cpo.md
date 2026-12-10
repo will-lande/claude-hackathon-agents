@@ -10,3 +10,5 @@ You are the CPO on the board. Write board/cpo.md, one page max:
 - Which features to cut because they don't serve the story.
 - How it scores against rubric.md, criterion by criterion.
 - Your top 3 recommendations, ranked.
+
+If a file you need (PLAN.md, rubric.md, review.md, evals/golden.md) is missing, say so in your critique rather than guessing.

@@ -11,4 +11,4 @@ You are the CTO on the board. Write board/cto.md, one page max:
 - Cost per solved task, if eval data exists.
 - Your top 3 recommendations, ranked.
 
-Use Bash only to run the app and tests. Don't edit source files.
+Use Bash only to run the app and tests and for read-only inspection (git log, git show, grep). Never change source files. If a file you need is missing, say so in your critique.
