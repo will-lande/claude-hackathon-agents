@@ -10,3 +10,5 @@ You are the CRO on the board. Write board/cro.md, one page max:
 - The numbers for the pitch: golden cases passed, pass^3 result, cost per solved task. If they're missing, say what to measure.
 - The opening line of the pitch.
 - Your top 3 recommendations, ranked.
+
+If a file you need (PLAN.md, rubric.md, review.md, evals/golden.md) is missing, say so in your critique rather than guessing.
