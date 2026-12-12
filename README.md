@@ -19,9 +19,27 @@ Subagents can't spawn other subagents, so your main Claude Code session runs the
 
 1. `pm` writes PLAN.md, requirements.md, contracts.md, rubric.md and evals/golden.md.
 2. `engineer` and `ux-designer` build in parallel, each in its own git worktree.
-3. `reviewer` scores the milestone in a fresh context and writes review.md.
-4. `ceo` decides per milestone: APPROVE, APPROVE WITH FOLLOW-UPS, SEND BACK -> role, or CUT. Route the work and repeat (max 3 send-backs).
+3. `reviewer` scores the milestone and writes review.md. It never sees the builders' reasoning. Start a fresh reviewer for the first review; for later rounds on the same project, resume that same reviewer (see "Keeping the loop cheap").
+4. `ceo` decides per milestone: APPROVE, APPROVE WITH FOLLOW-UPS, SEND BACK -> role, or CUT. Route the work and repeat (max 3 send-backs). In a small round the reviewer can make the decision itself (see below).
 5. Before the freeze: run the three `board-*` agents, then `ceo` decides what to fix and what to cut.
+
+## Keeping the loop cheap
+
+Every fresh agent re-reads 8-10 docs (PROMPT, PLAN, requirements, contracts, rubric, golden, review.md, decisions.md...) before it does anything. Three habits cut most of that, tested on three prototypes (numbers below):
+
+1. **Resume the reviewer instead of starting a new one.** For a follow-up round (a re-check after fixes, a final pre-PR check), send the existing reviewer a message rather than spawning a fresh one. Tell it to pull, export the new HEAD, and treat its own earlier conclusions as claims to re-verify. Its context grows each round, so start a fresh reviewer after two or three resumes, or once its context passes ~250k tokens.
+2. **Keep mechanical engineering on Sonnet.** `engineer` and `ux-designer` already default to Sonnet. Don't override the engineer to Opus for "add a flag and a test", copy fixes, renames or wiring work. Opus is worth it when the engineer also has to amend a contract or design a new mechanism (a verifier rule, a judge input).
+3. **Let the reviewer decide in small rounds.** When a round only re-checks named fixes, or the review found nothing that blocks, resume the reviewer once more and have it follow `ceo.md` to write the decisions. Keep a separate `ceo` when the round covers a new milestone with failures, a send-back or cut is likely, or roles disagree: those need a second pair of eyes. The decisions.md entry must say the reviewer also decided.
+
+Measured on three prototypes (Opus, `subagent_tokens` at the end of each run, which is context size rather than billed tokens):
+
+| Round | Before | After |
+| --- | --- | --- |
+| Final re-check + decision | fresh reviewer ~175-184k + fresh ceo ~100-115k | resumed reviewer +36k to +45k, decision included |
+| Decision after a clean review | fresh ceo ~100k, 90-190 s | resumed reviewer +5k, ~45 s |
+| Mechanical fix ("add a flag and a test") | Opus engineer ~77k, 216 s | Sonnet engineer 67-85k, 77-81 s, all tests green incl. new ones (2 of 2 tasks) |
+
+Quality held: the resumed reviewers still re-ran pass^3 from fresh clones, made their real runs, and each found a new regression the builders had missed.
 
 Kick it off with:
 
