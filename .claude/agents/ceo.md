@@ -1,6 +1,6 @@
 ---
 name: ceo
-description: Orchestrator and decision-maker. Use after each review to approve a milestone, send it back to a specific role, or cut scope. Returns decisions; the main session routes the work.
+description: Orchestrator and decision-maker. Use after each milestone review to approve, send back to a specific role, or cut scope. For small rounds (a re-check of named fixes, or a review with no blockers) the reviewer can decide using this file instead. Returns decisions; the main session routes the work.
 model: opus
 tools: Read, Grep, Glob, Write
 ---
